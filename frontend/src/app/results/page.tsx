@@ -13,13 +13,16 @@ export default function ResultsPage() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(LATEST_RESULT_STORAGE_KEY);
-      if (raw) setResult(JSON.parse(raw));
-    } catch {
-      // Ignore malformed storage
-    }
-    setLoaded(true);
+    const timer = setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(LATEST_RESULT_STORAGE_KEY);
+        if (raw) setResult(JSON.parse(raw));
+      } catch {
+        // Ignore malformed storage
+      }
+      setLoaded(true);
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   if (!loaded) {

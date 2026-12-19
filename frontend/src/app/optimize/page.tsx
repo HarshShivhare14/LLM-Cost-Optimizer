@@ -22,15 +22,18 @@ export default function OptimizePage() {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const savedWorkloads = localStorage.getItem(WORKLOADS_STORAGE_KEY);
-      if (savedWorkloads) setWorkloads(JSON.parse(savedWorkloads));
-      const savedText = localStorage.getItem(INTAKE_TEXT_STORAGE_KEY);
-      if (savedText) setIntakeDescription(savedText);
-    } catch {
-      // Ignore malformed storage
-    }
-    setHydrated(true);
+    const timer = setTimeout(() => {
+      try {
+        const savedWorkloads = localStorage.getItem(WORKLOADS_STORAGE_KEY);
+        if (savedWorkloads) setWorkloads(JSON.parse(savedWorkloads));
+        const savedText = localStorage.getItem(INTAKE_TEXT_STORAGE_KEY);
+        if (savedText) setIntakeDescription(savedText);
+      } catch {
+        // Ignore malformed storage
+      }
+      setHydrated(true);
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {

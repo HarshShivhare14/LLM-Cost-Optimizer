@@ -169,12 +169,74 @@ def test_calculate_and_recommendations_endpoints() -> None:
 
 def test_ai_intake_endpoint_works_without_api_key(monkeypatch) -> None:
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    status_res = client.get("/api/intake/status")
+    assert status_res.status_code == 200
+    assert status_res.json()["has_server_key"] is False
+
     res = client.post(
         "/api/intake/parse",
         json={"description": "40,000 support chats monthly on GPT-4"},
     )
     assert res.status_code == 200
-    assert res.json()["status"] == "fallback_to_manual"
+    data = res.json()
+    assert data["status"] == "fallback_to_manual"
+    assert "not configured" in (data["fallback_reason"] or "").lower()
+
+
+def test_ai_intake_cors_preflight_and_end_to_end_parse_to_optimize(monkeypatch) -> None:
+    preflight = client.options(
+        "/api/intake/parse",
+        headers={
+            "Origin": "http://localhost:3000",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert preflight.status_code == 200
+    assert preflight.headers.get("access-control-allow-origin") == "http://localhost:3000"
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key-not-real")
+    from backend.src.api import intake as intake_api
+
+    service = intake_api.get_ai_intake_service()
+    monkeypatch.setattr(
+        service.orchestrator,
+        "_invoke_provider",
+        lambda *_args, **_kwargs: """{
+          "workloads": [
+            {
+              "workload_name": "Support Chat",
+              "provider": "openai",
+              "model_id": "gpt-4o",
+              "monthly_requests": 40000,
+              "avg_input_tokens": 800,
+              "avg_output_tokens": 250,
+              "task_type": "chat",
+              "quality_requirement": "good_enough",
+              "repeated_prefix_pct": 60,
+              "batch_eligible_pct": 0,
+              "field_provenance": {
+                "provider": "inferred",
+                "model_id": "inferred",
+                "monthly_requests": "user_provided"
+              }
+            }
+          ]
+        }""",
+    )
+    parse_res = client.post(
+        "/api/intake/parse",
+        json={"description": "40,000 support chats monthly on GPT-4 with long system prompts"},
+    )
+    assert parse_res.status_code == 200
+    parsed = parse_res.json()
+    assert parsed["status"] == "extracted"
+    assert parsed["requires_user_confirmation"] is True
+    assert parsed["workloads"][0]["field_provenance"]["monthly_requests"] == "user_provided"
+
+    # Simulate user confirmation -> POST /api/optimize
+    opt_res = client.post("/api/optimize", json=parsed["workloads"])
+    assert opt_res.status_code == 200
+    assert opt_res.json()["monthly_savings"] > 0
 
 
 def test_sqlite_manager_concurrent_writes() -> None:

@@ -24,22 +24,47 @@ export async function fetchCatalogModels(search?: string): Promise<CatalogModel[
 }
 
 export async function parsePlainEnglishIntake(description: string): Promise<AIIntakeResponse> {
-  const res = await fetch(`${API_BASE}/api/intake/parse`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ description }),
-  });
-  if (!res.ok) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 20_000);
+
+  try {
+    const res = await fetch(`${API_BASE}/api/intake/parse`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ description }),
+      signal: controller.signal,
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      const detail = typeof errData.detail === "string" ? errData.detail : `HTTP ${res.status}`;
+      return {
+        status: "fallback_to_manual",
+        requires_user_confirmation: true,
+        workloads: [],
+        missing_fields_by_workload: [],
+        fallback_reason: `AI intake failed (${detail}). Switched to manual workload entry.`,
+        remaining_daily_budget_usd: 0,
+      };
+    }
+
+    return (await res.json()) as AIIntakeResponse;
+  } catch (err) {
+    const isTimeout = err instanceof DOMException && err.name === "AbortError";
+    const reason = isTimeout
+      ? "AI intake request timed out after 20s. Switched to manual workload entry."
+      : `Cannot reach backend API at ${API_BASE}. Ensure the FastAPI backend is running on port 8000.`;
     return {
       status: "fallback_to_manual",
       requires_user_confirmation: true,
       workloads: [],
       missing_fields_by_workload: [],
-      fallback_reason: `AI intake request failed (${res.status}). Switched to manual entry.`,
+      fallback_reason: reason,
       remaining_daily_budget_usd: 0,
     };
+  } finally {
+    clearTimeout(timeoutId);
   }
-  return (await res.json()) as AIIntakeResponse;
 }
 
 export async function validateWorkloadLines(

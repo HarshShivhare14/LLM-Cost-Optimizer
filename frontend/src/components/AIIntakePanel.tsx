@@ -35,22 +35,31 @@ export function AIIntakePanel({
   const [loading, setLoading] = useState(false);
   const [drafts, setDrafts] = useState<AIExtractedWorkload[]>([]);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [fallbackReason, setFallbackReason] = useState<string | null>(null);
 
   const handleExtract = async () => {
+    if (loading || !description.trim()) return; // Prevent duplicate in-flight AI requests
     setErrorMsg(null);
+    setFallbackReason(null);
     setLoading(true);
     try {
       const result = await parsePlainEnglishIntake(description);
       if (result.status === "fallback_to_manual") {
         setDrafts([]);
-        onFallbackToManual(
-          result.fallback_reason ?? "AI intake unavailable. Switched to manual workload entry."
-        );
+        const reason =
+          result.fallback_reason ?? "AI intake unavailable. Switched to manual workload entry.";
+        setFallbackReason(reason);
+        onFallbackToManual(reason);
         return;
       }
       setDrafts(result.workloads);
-    } catch {
-      onFallbackToManual("Network error during AI intake. Switched to manual workload entry.");
+    } catch (err) {
+      const reason =
+        err instanceof Error
+          ? err.message
+          : "Network error during AI intake. Switched to manual workload entry.";
+      setFallbackReason(reason);
+      onFallbackToManual(reason);
     } finally {
       setLoading(false);
     }
@@ -135,6 +144,23 @@ export function AIIntakePanel({
           {loading ? "Extracting..." : "Extract Workloads"}
         </button>
       </div>
+
+      {fallbackReason && (
+        <div
+          role="status"
+          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200"
+        >
+          <span>{fallbackReason}</span>
+          <button
+            type="button"
+            onClick={handleExtract}
+            disabled={loading || !description.trim()}
+            className="rounded border border-amber-400/40 bg-amber-500/20 px-3 py-1 font-medium text-amber-100 hover:bg-amber-500/30 disabled:opacity-50"
+          >
+            Retry AI Extraction
+          </button>
+        </div>
+      )}
 
       {errorMsg && (
         <div className="mt-4 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-300">

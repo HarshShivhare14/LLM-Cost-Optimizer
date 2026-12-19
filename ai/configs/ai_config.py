@@ -5,6 +5,20 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 from functools import lru_cache
+from pathlib import Path
+
+
+def _load_env_files() -> None:
+    """Load backend/.env or root .env if python-dotenv is installed."""
+    repo_root = Path(__file__).resolve().parents[2]
+    candidates = [repo_root / "backend" / ".env", repo_root / ".env"]
+    try:
+        from dotenv import load_dotenv
+    except ImportError:
+        return
+    for env_path in candidates:
+        if env_path.exists():
+            load_dotenv(env_path, override=False)
 
 
 @dataclass(frozen=True)
@@ -32,5 +46,6 @@ class AISettings:
 
 @lru_cache(maxsize=1)
 def get_ai_settings() -> AISettings:
-    """Return cached AI settings."""
+    """Return cached AI settings after loading server-side env files."""
+    _load_env_files()
     return AISettings()

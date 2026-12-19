@@ -93,7 +93,8 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
   };
 
   const handleEdit = (line: WorkloadLine) => {
-    const { id, provenance: _prov, ...rest } = line;
+    const { id, ...rest } = line;
+    delete rest.provenance;
     setForm(rest);
     setEditingId(id);
     setErrorMsg(null);
