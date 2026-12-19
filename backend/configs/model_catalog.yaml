@@ -1,0 +1,348 @@
+# 6-Provider Verified Model Catalog
+# Last Verified: 2026-12-19
+# All prices are in USD per 1,000,000 (1M) tokens.
+
+last_verified_date: "2026-12-19"
+
+models:
+  # --- 1. OpenAI ---
+  - provider: "openai"
+    model_id: "gpt-4o"
+    display_name: "GPT-4o"
+    tier_role: "flagship"
+    quality_tier: "premium"
+    input_price_per_1m: 2.50
+    output_price_per_1m: 10.00
+    cached_input_price_per_1m: 1.25
+    batch_input_price_per_1m: 1.25
+    batch_output_price_per_1m: 5.00
+    context_window: 128000
+    pricing_url: "https://openai.com/api/pricing/"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "premium"
+      classification: "premium"
+      summarization: "premium"
+      code_generation: "premium"
+      rag_qa: "premium"
+      agentic: "premium"
+
+  - provider: "openai"
+    model_id: "o3-mini"
+    display_name: "OpenAI o3-mini"
+    tier_role: "mid-tier"
+    quality_tier: "standard"
+    input_price_per_1m: 1.10
+    output_price_per_1m: 4.40
+    cached_input_price_per_1m: 0.55
+    batch_input_price_per_1m: 0.55
+    batch_output_price_per_1m: 2.20
+    context_window: 200000
+    pricing_url: "https://openai.com/api/pricing/"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "standard"
+      classification: "standard"
+      summarization: "standard"
+      code_generation: "premium"
+      rag_qa: "standard"
+      agentic: "standard"
+
+  - provider: "openai"
+    model_id: "gpt-4o-mini"
+    display_name: "GPT-4o mini"
+    tier_role: "smallest"
+    quality_tier: "economy"
+    input_price_per_1m: 0.15
+    output_price_per_1m: 0.60
+    cached_input_price_per_1m: 0.075
+    batch_input_price_per_1m: 0.075
+    batch_output_price_per_1m: 0.30
+    context_window: 128000
+    pricing_url: "https://openai.com/api/pricing/"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "economy"
+      classification: "economy"
+      summarization: "economy"
+      code_generation: "economy"
+      rag_qa: "economy"
+      agentic: "economy"
+
+  # --- 2. Anthropic ---
+  - provider: "anthropic"
+    model_id: "claude-opus-5-5"
+    display_name: "Claude Opus 5.5"
+    tier_role: "flagship"
+    quality_tier: "premium"
+    input_price_per_1m: 4.00
+    output_price_per_1m: 20.00
+    cached_input_price_per_1m: 0.20
+    batch_input_price_per_1m: 2.00
+    batch_output_price_per_1m: 10.00
+    context_window: 1000000
+    pricing_url: "https://www.anthropic.com/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "premium"
+      classification: "premium"
+      summarization: "premium"
+      code_generation: "premium"
+      rag_qa: "premium"
+      agentic: "premium"
+
+  - provider: "anthropic"
+    model_id: "claude-sonnet-5-5"
+    display_name: "Claude Sonnet 5.5"
+    tier_role: "mid-tier"
+    quality_tier: "standard"
+    input_price_per_1m: 2.00
+    output_price_per_1m: 10.00
+    cached_input_price_per_1m: 0.10
+    batch_input_price_per_1m: 1.00
+    batch_output_price_per_1m: 5.00
+    context_window: 1000000
+    pricing_url: "https://www.anthropic.com/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "standard"
+      classification: "standard"
+      summarization: "standard"
+      code_generation: "premium"
+      rag_qa: "standard"
+      agentic: "premium"
+
+  - provider: "anthropic"
+    model_id: "claude-haiku-5-5"
+    display_name: "Claude Haiku 5.5"
+    tier_role: "smallest"
+    quality_tier: "economy"
+    input_price_per_1m: 0.10
+    output_price_per_1m: 0.50
+    cached_input_price_per_1m: 0.01
+    batch_input_price_per_1m: 0.05
+    batch_output_price_per_1m: 0.25
+    context_window: 1000000
+    pricing_url: "https://www.anthropic.com/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "economy"
+      classification: "economy"
+      summarization: "economy"
+      code_generation: "economy"
+      rag_qa: "economy"
+      agentic: "economy"
+
+  # --- 3. Google Gemini ---
+  - provider: "google"
+    model_id: "gemini-2.5-pro"
+    display_name: "Gemini 2.5 Pro"
+    tier_role: "flagship"
+    quality_tier: "premium"
+    input_price_per_1m: 1.25
+    output_price_per_1m: 10.00
+    cached_input_price_per_1m: 0.0625
+    batch_input_price_per_1m: 0.625
+    batch_output_price_per_1m: 5.00
+    context_window: 1000000
+    pricing_url: "https://ai.google.dev/gemini-api/docs/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "premium"
+      classification: "premium"
+      summarization: "premium"
+      code_generation: "premium"
+      rag_qa: "premium"
+      agentic: "premium"
+
+  - provider: "google"
+    model_id: "gemini-2.0-flash"
+    display_name: "Gemini 2.0 Flash"
+    tier_role: "mid-tier"
+    quality_tier: "standard"
+    input_price_per_1m: 1.00
+    output_price_per_1m: 4.00
+    cached_input_price_per_1m: 0.05
+    batch_input_price_per_1m: 0.50
+    batch_output_price_per_1m: 2.00
+    context_window: 1000000
+    pricing_url: "https://ai.google.dev/gemini-api/docs/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "standard"
+      classification: "standard"
+      summarization: "standard"
+      code_generation: "standard"
+      rag_qa: "standard"
+      agentic: "standard"
+
+  - provider: "google"
+    model_id: "gemini-2.0-flash-lite"
+    display_name: "Gemini 2.0 Flash-Lite"
+    tier_role: "smallest"
+    quality_tier: "economy"
+    input_price_per_1m: 0.10
+    output_price_per_1m: 0.40
+    cached_input_price_per_1m: 0.005
+    batch_input_price_per_1m: 0.05
+    batch_output_price_per_1m: 0.20
+    context_window: 1000000
+    pricing_url: "https://ai.google.dev/gemini-api/docs/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "economy"
+      classification: "economy"
+      summarization: "economy"
+      code_generation: "economy"
+      rag_qa: "economy"
+      agentic: "economy"
+
+  # --- 4. Mistral ---
+  - provider: "mistral"
+    model_id: "mistral-large-4"
+    display_name: "Mistral Large 4"
+    tier_role: "flagship"
+    quality_tier: "premium"
+    input_price_per_1m: 0.70
+    output_price_per_1m: 2.10
+    cached_input_price_per_1m: 0.07
+    batch_input_price_per_1m: 0.35
+    batch_output_price_per_1m: 1.05
+    context_window: 128000
+    pricing_url: "https://mistral.ai/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "premium"
+      classification: "premium"
+      summarization: "premium"
+      code_generation: "premium"
+      rag_qa: "premium"
+      agentic: "premium"
+
+  - provider: "mistral"
+    model_id: "mistral-small-4"
+    display_name: "Mistral Small 4"
+    tier_role: "mid-tier"
+    quality_tier: "standard"
+    input_price_per_1m: 0.15
+    output_price_per_1m: 0.60
+    cached_input_price_per_1m: null
+    batch_input_price_per_1m: 0.075
+    batch_output_price_per_1m: 0.30
+    context_window: 128000
+    pricing_url: "https://mistral.ai/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "standard"
+      classification: "standard"
+      summarization: "standard"
+      code_generation: "standard"
+      rag_qa: "standard"
+      agentic: "economy"
+
+  - provider: "mistral"
+    model_id: "ministral-3-3b"
+    display_name: "Ministral 3 (3B)"
+    tier_role: "smallest"
+    quality_tier: "economy"
+    input_price_per_1m: 0.10
+    output_price_per_1m: 0.10
+    cached_input_price_per_1m: null
+    batch_input_price_per_1m: 0.05
+    batch_output_price_per_1m: 0.05
+    context_window: 128000
+    pricing_url: "https://mistral.ai/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "economy"
+      classification: "economy"
+      summarization: "economy"
+      code_generation: "economy"
+      rag_qa: "economy"
+      agentic: "economy"
+
+  # --- 5. DeepSeek ---
+  - provider: "deepseek"
+    model_id: "deepseek-v4-pro"
+    display_name: "DeepSeek V4 Pro"
+    tier_role: "flagship"
+    quality_tier: "premium"
+    input_price_per_1m: 0.66
+    output_price_per_1m: 1.98
+    cached_input_price_per_1m: 0.022
+    batch_input_price_per_1m: null
+    batch_output_price_per_1m: null
+    context_window: 128000
+    pricing_url: "https://api-docs.deepseek.com/quick_start/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "premium"
+      classification: "premium"
+      summarization: "premium"
+      code_generation: "premium"
+      rag_qa: "premium"
+      agentic: "premium"
+
+  - provider: "deepseek"
+    model_id: "deepseek-flash"
+    display_name: "DeepSeek Flash (V4.1)"
+    tier_role: "smallest"
+    quality_tier: "economy"
+    input_price_per_1m: 0.15
+    output_price_per_1m: 0.60
+    cached_input_price_per_1m: 0.003
+    batch_input_price_per_1m: null
+    batch_output_price_per_1m: null
+    context_window: 128000
+    pricing_url: "https://api-docs.deepseek.com/quick_start/pricing"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "economy"
+      classification: "economy"
+      summarization: "economy"
+      code_generation: "standard"
+      rag_qa: "economy"
+      agentic: "economy"
+
+  # --- 6. Groq (Hosted Open-Weight Models) ---
+  - provider: "groq"
+    model_id: "llama-3.3-70b-versatile"
+    display_name: "Llama 3.3 70B Versatile (Groq)"
+    tier_role: "mid-tier"
+    quality_tier: "standard"
+    input_price_per_1m: 0.59
+    output_price_per_1m: 0.79
+    cached_input_price_per_1m: null
+    batch_input_price_per_1m: null
+    batch_output_price_per_1m: null
+    context_window: 128000
+    pricing_url: "https://groq.com/pricing/"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "standard"
+      classification: "standard"
+      summarization: "standard"
+      code_generation: "standard"
+      rag_qa: "standard"
+      agentic: "economy"
+
+  - provider: "groq"
+    model_id: "llama-3.1-8b-instant"
+    display_name: "Llama 3.1 8B Instant (Groq)"
+    tier_role: "smallest"
+    quality_tier: "economy"
+    input_price_per_1m: 0.05
+    output_price_per_1m: 0.08
+    cached_input_price_per_1m: null
+    batch_input_price_per_1m: null
+    batch_output_price_per_1m: null
+    context_window: 128000
+    pricing_url: "https://groq.com/pricing/"
+    last_verified: "2026-12-19"
+    task_tiers:
+      chat: "economy"
+      classification: "economy"
+      summarization: "economy"
+      code_generation: "economy"
+      rag_qa: "economy"
+      agentic: "economy"

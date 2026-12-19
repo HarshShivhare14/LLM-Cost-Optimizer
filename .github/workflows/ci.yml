@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  backend-and-ai:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -21,16 +21,35 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install dependencies
+      - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
       - name: Lint
-        run: ruff check src/ tests/
+        run: ruff check backend/ ai/
 
-      - name: Format check
-        run: ruff format --check src/ tests/
+      - name: Test Backend and AI
+        run: pytest backend/tests/ ai/tests/ -v --tb=short
 
-      - name: Test
-        run: pytest tests/ -v --tb=short
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Lint, Typecheck, Test, and Build Frontend
+        working-directory: frontend
+        run: |
+          npm run lint
+          npx tsc --noEmit
+          node --test tests/workloadValidation.test.mjs
+          npm run build

@@ -7,36 +7,46 @@ __pycache__/
 dist/
 build/
 *.egg
+.ruff_cache/
 
 # Virtual environments
 .venv/
 venv/
 env/
 
-# IDE
+# IDE & OS
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+.DS_Store
+Thumbs.db
 
-# Testing
+# Testing & Coverage
 .pytest_cache/
 .coverage
 htmlcov/
 coverage.xml
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Database
+# Database & Local Data
 *.db
 *.sqlite3
+*.db-wal
+*.db-shm
 
-# Environment
+# Environment / Secrets (never commit)
 .env
 .env.local
+backend/.env
+frontend/.env.local
+ai/.env
+
+# Frontend (Next.js / Node)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
 
 # Streamlit
 .streamlit/
