@@ -70,13 +70,13 @@ export default function OptimizePage() {
   };
 
   return (
-    <main className="animate-fade-in-up mx-auto max-w-6xl space-y-8 px-6 py-10">
+    <main className="animate-fade-in-up mx-auto max-w-6xl space-y-6 px-6 py-7">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="inline-block rounded-full bg-indigo-50 px-3 py-0.5 text-xs font-semibold text-indigo-700">
             Step 1 of 2 · Workload Configuration
           </span>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-2 bg-gradient-to-r from-indigo-700 via-violet-600 to-teal-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent">
             Workload Intake &amp; Review
           </h1>
           <p className="mt-1 text-sm text-slate-600">

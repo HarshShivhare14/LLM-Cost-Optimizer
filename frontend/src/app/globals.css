@@ -1,6 +1,16 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+code, pre {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
 
 @keyframes fadeInUp {
   from {
@@ -13,14 +23,23 @@
   }
 }
 
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 @keyframes shimmerGlow {
   0%, 100% {
-    opacity: 0.6;
+    opacity: 0.55;
     transform: scale(1);
   }
   50% {
-    opacity: 1;
-    transform: scale(1.04);
+    opacity: 0.95;
+    transform: scale(1.05);
   }
 }
 
@@ -32,6 +51,11 @@
   animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
+.animate-gradient-text {
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
+}
+
 .animate-soft-glow {
   animation: shimmerGlow 6s ease-in-out infinite;
 }
@@ -39,6 +63,7 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in-up,
   .animate-fade-in-up-delay,
+  .animate-gradient-text,
   .animate-soft-glow {
     animation: none;
   }

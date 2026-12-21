@@ -19,12 +19,14 @@ export default function FaqPage() {
   ];
 
   return (
-    <main className="animate-fade-in-up mx-auto max-w-4xl space-y-8 px-6 py-12">
+    <main className="animate-fade-in-up mx-auto max-w-4xl space-y-6 px-6 py-8">
       <header>
         <span className="inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
           Transparency &amp; Security
         </span>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">FAQ &amp; Privacy</h1>
+        <h1 className="mt-2 bg-gradient-to-r from-indigo-700 via-violet-600 to-teal-600 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent">
+          FAQ &amp; Privacy
+        </h1>
         <p className="mt-2 text-sm text-slate-600">
           Transparency into our deterministic cost engine, AI safety controls, and report privacy.
         </p>

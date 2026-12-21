@@ -27,7 +27,7 @@ const PROVIDERS = ["OpenAI", "Anthropic", "Google Gemini", "Mistral", "DeepSeek"
 
 export default function LandingPage() {
   return (
-    <main className="relative mx-auto max-w-6xl overflow-hidden px-6 py-16 sm:py-24">
+    <main className="relative mx-auto max-w-6xl overflow-hidden px-6 pt-8 pb-16 sm:pt-12 sm:pb-20">
       {/* Subtle decorative light-mode gradient orb */}
       <div
         aria-hidden="true"
@@ -39,9 +39,9 @@ export default function LandingPage() {
           <span className="h-2 w-2 rounded-full bg-teal-500 animate-pulse" />
           Deterministic AI FinOps · No Fabricated Benchmarks
         </span>
-        <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
           Stop overpaying for{" "}
-          <span className="bg-gradient-to-r from-indigo-600 to-teal-600 bg-clip-text text-transparent">
+          <span className="animate-gradient-text bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-500 bg-clip-text text-transparent">
             frontier models
           </span>{" "}
           on routine AI traffic.

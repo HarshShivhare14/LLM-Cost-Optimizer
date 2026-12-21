@@ -18,9 +18,9 @@ export default function RootLayout({
       <body className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/50 text-slate-900 antialiased selection:bg-indigo-500/20 selection:text-indigo-900">
         <Navbar />
         {children}
-        <footer className="mt-20 border-t border-slate-200/80 bg-white/70 py-8 text-center text-xs text-slate-500">
+        <footer className="mt-16 border-t border-slate-200/80 bg-white/75 py-7 text-center text-xs text-slate-500">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 sm:flex-row">
-            <span className="font-medium text-slate-700">
+            <span className="font-semibold text-slate-700">
               LLM Cost Optimizer — Deterministic FinOps Engine
             </span>
             <span>
