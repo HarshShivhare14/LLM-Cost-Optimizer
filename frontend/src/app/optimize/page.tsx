@@ -16,7 +16,6 @@ export default function OptimizePage() {
   const [models, setModels] = useState<CatalogModel[]>([]);
   const [workloads, setWorkloads] = useState<WorkloadLine[]>([]);
   const [intakeDescription, setIntakeDescription] = useState("");
-  const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
   const [calculating, setCalculating] = useState(false);
   const [calcError, setCalcError] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
@@ -71,7 +70,7 @@ export default function OptimizePage() {
   };
 
   return (
-    <main className="mx-auto max-w-6xl space-y-8 px-6 py-10">
+    <main className="animate-fade-in-up mx-auto max-w-6xl space-y-8 px-6 py-10">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-white">
@@ -87,20 +86,11 @@ export default function OptimizePage() {
           type="button"
           onClick={handleCalculate}
           disabled={calculating || workloads.length === 0}
-          className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:bg-emerald-500 disabled:opacity-50"
+          className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-500 hover:shadow-lg hover:shadow-emerald-500/25 active:translate-y-0 disabled:translate-y-0 disabled:opacity-50"
         >
           {calculating ? "Calculating..." : `Calculate Optimization (${workloads.length}) →`}
         </button>
       </header>
-
-      {fallbackNotice && (
-        <div
-          role="status"
-          className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-200"
-        >
-          {fallbackNotice}
-        </div>
-      )}
 
       {calcError && (
         <div
@@ -115,11 +105,7 @@ export default function OptimizePage() {
         models={models}
         description={intakeDescription}
         onDescriptionChange={setIntakeDescription}
-        onConfirmWorkloads={(lines) => {
-          setWorkloads((prev) => [...prev, ...lines]);
-          setFallbackNotice(null);
-        }}
-        onFallbackToManual={(reason) => setFallbackNotice(reason)}
+        onConfirmWorkloads={(lines) => setWorkloads((prev) => [...prev, ...lines])}
       />
 
       <WorkloadBuilder models={models} workloads={workloads} onChange={setWorkloads} />

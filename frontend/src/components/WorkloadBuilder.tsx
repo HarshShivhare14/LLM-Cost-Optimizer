@@ -300,7 +300,7 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
         <div className="flex gap-2">
           <button
             type="submit"
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500"
+            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-500 hover:shadow-md hover:shadow-emerald-500/20 active:translate-y-0"
           >
             {editingId ? "Update Workload Line" : "Add Workload Line"}
           </button>
@@ -377,25 +377,25 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
                     <td className="p-2.5">
                       {w.repeated_prefix_pct}% / {w.batch_eligible_pct}%
                     </td>
-                    <td className="space-x-2 p-2.5 text-right">
+                    <td className="space-x-1.5 p-2.5 text-right">
                       <button
                         type="button"
                         onClick={() => handleEdit(w)}
-                        className="text-sky-400 hover:underline"
+                        className="rounded px-2 py-1 text-sky-400 transition-colors hover:bg-sky-500/15 hover:text-sky-300"
                       >
                         Edit
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDuplicate(w)}
-                        className="text-amber-400 hover:underline"
+                        className="rounded px-2 py-1 text-amber-400 transition-colors hover:bg-amber-500/15 hover:text-amber-300"
                       >
                         Duplicate
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(w.id)}
-                        className="text-rose-400 hover:underline"
+                        className="rounded px-2 py-1 text-rose-400 transition-colors hover:bg-rose-500/15 hover:text-rose-300"
                       >
                         Delete
                       </button>

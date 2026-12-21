@@ -72,17 +72,17 @@ export function ResultsDashboard({ data, isPublicReport = false }: Props) {
     <div className="space-y-8">
       {/* Headline Metrics */}
       <section aria-label="Headline Metrics" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-700">
           <p className="text-xs uppercase tracking-wider text-slate-400">Current Monthly Spend</p>
           <p className="mt-2 text-2xl font-bold text-white">{fmtUsd(data.current_monthly_spend)}</p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-700">
           <p className="text-xs uppercase tracking-wider text-slate-400">Optimized Monthly Spend</p>
           <p className="mt-2 text-2xl font-bold text-emerald-400">
             {fmtUsd(data.optimized_monthly_spend)}
           </p>
         </div>
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5">
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/50">
           <p className="text-xs uppercase tracking-wider text-emerald-300">Monthly Savings</p>
           <p className="mt-2 text-2xl font-bold text-white">
             {fmtUsd(data.monthly_savings)}{" "}
@@ -91,15 +91,15 @@ export function ResultsDashboard({ data, isPublicReport = false }: Props) {
             </span>
           </p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-700">
           <p className="text-xs uppercase tracking-wider text-slate-400">Annual Savings</p>
           <p className="mt-2 text-2xl font-bold text-white">{fmtUsd(data.annual_savings)}</p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-700">
           <p className="text-xs uppercase tracking-wider text-slate-400">Savings Percentage</p>
           <p className="mt-2 text-2xl font-bold text-white">{data.savings_pct.toFixed(2)}%</p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-700">
           <p className="text-xs uppercase tracking-wider text-slate-400">Total Workloads</p>
           <p className="mt-2 text-2xl font-bold text-white">{data.workloads.length}</p>
         </div>

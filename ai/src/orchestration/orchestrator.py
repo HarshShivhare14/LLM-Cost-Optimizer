@@ -65,12 +65,6 @@ class AIOrchestrator:
                 remaining,
             )
 
-        try:
-            self.safety_guard.validate_input_length(description)
-            self.safety_guard.check_rate_limit(client_ip)
-        except AISafetyError as exc:
-            return build_fallback_response(str(exc), self.safety_guard.get_remaining_daily_budget())
-
         api_key = self.safety_guard.get_server_api_key(self.settings.provider)
         if not api_key:
             return build_fallback_response(
@@ -78,6 +72,12 @@ class AIOrchestrator:
                 "Please enter your workload manually.",
                 self.safety_guard.get_remaining_daily_budget(),
             )
+
+        try:
+            self.safety_guard.validate_input_length(description)
+            self.safety_guard.check_rate_limit(client_ip)
+        except AISafetyError as exc:
+            return build_fallback_response(str(exc), self.safety_guard.get_remaining_daily_budget())
 
         estimated_call_cost = 0.01
         try:

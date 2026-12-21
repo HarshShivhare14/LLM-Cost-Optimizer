@@ -2,7 +2,7 @@
 
 ## How to Run All Tests
 ```powershell
-# Backend + AI pytest suite (91 tests)
+# Backend + AI pytest suite (92 tests)
 uv run python -m pytest backend/tests/ ai/tests/ -v --tb=short
 
 # Python linter
@@ -24,8 +24,8 @@ npm run build
 - `backend/tests/test_budget_manager.py` (17 tests) — `BudgetManager` weekly/monthly budgets, warning/critical/exceeded status, alerts, and linear spend forecasting.
 - `backend/tests/test_analytics.py` (15 tests) — `TokenAnalytics` token usage, cost trends, efficiency metrics, savings calculator, utilization rates, and summary stats.
 
-## 2. Backend API, Catalog & SQLite Concurrency (`backend/tests/test_api.py` — 9 tests)
-- `test_health_endpoint`, `test_six_provider_catalog_and_filters`, `test_pricing_validation_endpoint`, `test_router_classify_simple_and_complex`, `test_router_classify_validation_and_budget_error`, `test_workload_creation_multiple_lines_and_invalid_input`, `test_calculate_and_recommendations_endpoints`, `test_ai_intake_endpoint_works_without_api_key`, `test_sqlite_manager_concurrent_writes`.
+## 2. Backend API, Catalog & SQLite Concurrency (`backend/tests/test_api.py` — 10 tests)
+- `test_health_endpoint`, `test_six_provider_catalog_and_filters`, `test_pricing_validation_endpoint`, `test_router_classify_simple_and_complex`, `test_router_classify_validation_and_budget_error`, `test_workload_creation_multiple_lines_and_invalid_input`, `test_calculate_and_recommendations_endpoints`, `test_ai_intake_endpoint_works_without_api_key`, `test_ai_intake_cors_preflight_and_end_to_end_parse_to_optimize`, `test_sqlite_manager_concurrent_writes`.
 
 ## 3. Deterministic Cost Engine (`backend/tests/test_cost_engine.py` — 9 tests)
 - `test_current_cost_accuracy`, `test_model_downgrade_accuracy_respects_quality_requirement`, `test_caching_calculation`, `test_batch_calculation`, `test_routing_savings`, `test_double_count_prevention_invariant`, `test_unsupported_optimization_returns_zero_for_lever`, `test_zero_usage_returns_zero_cost_and_zero_savings`, `test_missing_pricing_raises_value_error_and_api_returns_400`.

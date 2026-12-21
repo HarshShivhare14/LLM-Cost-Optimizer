@@ -16,7 +16,6 @@ interface Props {
   description: string;
   onDescriptionChange: (value: string) => void;
   onConfirmWorkloads: (lines: WorkloadLine[]) => void;
-  onFallbackToManual: (reason: string) => void;
 }
 
 const PROVENANCE_BADGE: Record<FieldProvenance, string> = {
@@ -30,7 +29,6 @@ export function AIIntakePanel({
   description,
   onDescriptionChange,
   onConfirmWorkloads,
-  onFallbackToManual,
 }: Props) {
   const [loading, setLoading] = useState(false);
   const [drafts, setDrafts] = useState<AIExtractedWorkload[]>([]);
@@ -46,20 +44,18 @@ export function AIIntakePanel({
       const result = await parsePlainEnglishIntake(description);
       if (result.status === "fallback_to_manual") {
         setDrafts([]);
-        const reason =
-          result.fallback_reason ?? "AI intake unavailable. Switched to manual workload entry.";
-        setFallbackReason(reason);
-        onFallbackToManual(reason);
+        setFallbackReason(
+          result.fallback_reason ?? "AI intake unavailable. Switched to manual workload entry."
+        );
         return;
       }
       setDrafts(result.workloads);
     } catch (err) {
-      const reason =
+      setFallbackReason(
         err instanceof Error
           ? err.message
-          : "Network error during AI intake. Switched to manual workload entry.";
-      setFallbackReason(reason);
-      onFallbackToManual(reason);
+          : "Network error during AI intake. Switched to manual workload entry."
+      );
     } finally {
       setLoading(false);
     }
@@ -122,6 +118,17 @@ export function AIIntakePanel({
             fields are flagged for your review before calculation.
           </p>
         </div>
+        <button
+          type="button"
+          onClick={() =>
+            onDescriptionChange(
+              "We use OpenAI GPT-4o for 50,000 customer support chats monthly (2,000 input tokens, 500 output tokens) with 40% repeated system prompts, and run nightly summarization for 200,000 tickets."
+            )
+          }
+          className="rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-slate-500 hover:bg-slate-800 hover:text-white"
+        >
+          Try Example
+        </button>
       </div>
 
       <textarea
@@ -130,7 +137,7 @@ export function AIIntakePanel({
         rows={3}
         maxLength={2000}
         placeholder='e.g. "We use GPT-4-class models for 40,000 support chats monthly with long system prompts and run nightly summarization for 200,000 tickets."'
-        className="mt-4 w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+        className="mt-4 w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-slate-100 placeholder:text-slate-500 transition-all focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
       />
 
       <div className="mt-3 flex items-center justify-between">
@@ -139,7 +146,7 @@ export function AIIntakePanel({
           type="button"
           onClick={handleExtract}
           disabled={loading || !description.trim()}
-          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
+          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-500 hover:shadow-md hover:shadow-emerald-500/20 active:translate-y-0 disabled:translate-y-0 disabled:opacity-50"
         >
           {loading ? "Extracting..." : "Extract Workloads"}
         </button>
