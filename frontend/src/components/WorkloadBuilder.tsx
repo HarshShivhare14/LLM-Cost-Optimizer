@@ -128,30 +128,39 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
     }
   };
 
+  const inputClass =
+    "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm text-slate-900 transition-all focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20";
+
   return (
-    <section className="space-y-6 rounded-xl border border-slate-800 bg-slate-900/70 p-6">
+    <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
       <div>
-        <h2 className="text-lg font-semibold text-white">Manual Workload Input</h2>
-        <p className="text-sm text-slate-400">
+        <span className="inline-block rounded-md bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700">
+          Manual Builder
+        </span>
+        <h2 className="mt-1 text-lg font-bold text-slate-900">Manual Workload Input</h2>
+        <p className="text-sm text-slate-600">
           Add, edit, duplicate, or remove workload lines. Form state persists automatically across
           browser reloads.
         </p>
       </div>
 
-      <form onSubmit={handleSaveLine} className="space-y-4 rounded-lg border border-slate-800 bg-slate-950 p-4">
+      <form
+        onSubmit={handleSaveLine}
+        className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/70 p-5"
+      >
         <div className="grid gap-4 md:grid-cols-3">
           <div>
-            <label className="text-xs text-slate-400">Workload Name</label>
+            <label className="text-xs font-semibold text-slate-600">Workload Name</label>
             <input
               type="text"
               value={form.workload_name}
               onChange={(e) => setForm({ ...form, workload_name: e.target.value })}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-2 text-sm"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="text-xs text-slate-400">1. Current Provider</label>
+            <label className="text-xs font-semibold text-slate-600">1. Current Provider</label>
             <select
               value={form.provider}
               onChange={(e) => {
@@ -163,7 +172,7 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
                   model_id: firstForProvider?.model_id ?? form.model_id,
                 });
               }}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-2 text-sm"
+              className={inputClass}
             >
               {providers.map((p) => (
                 <option key={p} value={p}>
@@ -174,13 +183,15 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
           </div>
 
           <div>
-            <label className="text-xs text-slate-400">2. Search &amp; Select Current Model</label>
+            <label className="text-xs font-semibold text-slate-600">
+              2. Search &amp; Select Current Model
+            </label>
             <input
               type="text"
               value={modelSearch}
               onChange={(e) => setModelSearch(e.target.value)}
               placeholder="Search models..."
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs"
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
             />
             <select
               value={form.model_id}
@@ -192,7 +203,7 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
                   provider: picked?.provider ?? form.provider,
                 });
               }}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-2 text-sm"
+              className={inputClass}
             >
               {filteredModels.map((m) => (
                 <option key={m.model_id} value={m.model_id}>
@@ -203,44 +214,48 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
           </div>
 
           <div>
-            <label className="text-xs text-slate-400">3. Monthly Requests</label>
+            <label className="text-xs font-semibold text-slate-600">3. Monthly Requests</label>
             <input
               type="number"
               min={1}
               value={form.monthly_requests}
               onChange={(e) => setForm({ ...form, monthly_requests: Number(e.target.value) })}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-2 text-sm"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="text-xs text-slate-400">4. Avg Input Tokens / Request</label>
+            <label className="text-xs font-semibold text-slate-600">
+              4. Avg Input Tokens / Request
+            </label>
             <input
               type="number"
               min={1}
               value={form.avg_input_tokens}
               onChange={(e) => setForm({ ...form, avg_input_tokens: Number(e.target.value) })}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-2 text-sm"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="text-xs text-slate-400">5. Avg Output Tokens / Request</label>
+            <label className="text-xs font-semibold text-slate-600">
+              5. Avg Output Tokens / Request
+            </label>
             <input
               type="number"
               min={1}
               value={form.avg_output_tokens}
               onChange={(e) => setForm({ ...form, avg_output_tokens: Number(e.target.value) })}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-2 text-sm"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="text-xs text-slate-400">6. Task Type</label>
+            <label className="text-xs font-semibold text-slate-600">6. Task Type</label>
             <select
               value={form.task_type}
               onChange={(e) => setForm({ ...form, task_type: e.target.value as TaskType })}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-2 text-sm"
+              className={inputClass}
             >
               <option value="chat">Chat</option>
               <option value="classification">Classification / Extraction</option>
@@ -252,13 +267,13 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
           </div>
 
           <div>
-            <label className="text-xs text-slate-400">7. Quality Requirement</label>
+            <label className="text-xs font-semibold text-slate-600">7. Quality Requirement</label>
             <select
               value={form.quality_requirement}
               onChange={(e) =>
                 setForm({ ...form, quality_requirement: e.target.value as QualityRequirement })
               }
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-2 text-sm"
+              className={inputClass}
             >
               <option value="must_stay_frontier">Must stay frontier</option>
               <option value="good_enough">Good enough is fine</option>
@@ -267,40 +282,44 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
           </div>
 
           <div>
-            <label className="text-xs text-slate-400">8. Repeated Input Prefix (%)</label>
+            <label className="text-xs font-semibold text-slate-600">
+              8. Repeated Input Prefix (%)
+            </label>
             <input
               type="number"
               min={0}
               max={100}
               value={form.repeated_prefix_pct}
               onChange={(e) => setForm({ ...form, repeated_prefix_pct: Number(e.target.value) })}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-2 text-sm"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="text-xs text-slate-400">9. Can Wait 24h (Batchable %)</label>
+            <label className="text-xs font-semibold text-slate-600">
+              9. Can Wait 24h (Batchable %)
+            </label>
             <input
               type="number"
               min={0}
               max={100}
               value={form.batch_eligible_pct}
               onChange={(e) => setForm({ ...form, batch_eligible_pct: Number(e.target.value) })}
-              className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-2 text-sm"
+              className={inputClass}
             />
           </div>
         </div>
 
         {errorMsg && (
-          <div className="rounded border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs text-rose-300">
+          <div className="rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-xs font-medium text-rose-700">
             {errorMsg}
           </div>
         )}
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 pt-1">
           <button
             type="submit"
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-500 hover:shadow-md hover:shadow-emerald-500/20 active:translate-y-0"
+            className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-teal-500 hover:shadow-md active:translate-y-0"
           >
             {editingId ? "Update Workload Line" : "Add Workload Line"}
           </button>
@@ -311,7 +330,7 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
                 setEditingId(null);
                 setForm(DEFAULT_LINE(models));
               }}
-              className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300 hover:bg-slate-800"
+              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
             >
               Cancel Edit
             </button>
@@ -322,14 +341,14 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
       {/* Review Entered Workloads */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-200">
+          <h3 className="text-sm font-bold text-slate-800">
             Entered Workloads ({workloads.length})
           </h3>
           {workloads.length > 0 && (
             <button
               type="button"
               onClick={handleReviewValidate}
-              className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20"
+              className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100"
             >
               Review &amp; Validate All
             </button>
@@ -337,7 +356,7 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
         </div>
 
         {validationMsg && (
-          <div className="rounded border border-emerald-500/40 bg-emerald-500/10 p-2.5 text-xs text-emerald-300">
+          <div className="rounded-lg border border-teal-200 bg-teal-50 p-2.5 text-xs font-medium text-teal-800">
             {validationMsg}
           </div>
         )}
@@ -347,55 +366,55 @@ export function WorkloadBuilder({ models, workloads, onChange }: Props) {
             No workloads added yet. Use the form above or Plain-English AI Intake.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-slate-800">
-            <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950 text-slate-400">
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full text-left text-xs text-slate-700">
+              <thead className="bg-slate-100/80 text-slate-600">
                 <tr>
-                  <th className="p-2.5">Workload</th>
-                  <th className="p-2.5">Model</th>
-                  <th className="p-2.5">Requests/mo</th>
-                  <th className="p-2.5">Tokens (In/Out)</th>
-                  <th className="p-2.5">Task &amp; Quality</th>
-                  <th className="p-2.5">Cache / Batch</th>
-                  <th className="p-2.5 text-right">Actions</th>
+                  <th className="p-3 font-semibold">Workload</th>
+                  <th className="p-3 font-semibold">Model</th>
+                  <th className="p-3 font-semibold">Requests/mo</th>
+                  <th className="p-3 font-semibold">Tokens (In/Out)</th>
+                  <th className="p-3 font-semibold">Task &amp; Quality</th>
+                  <th className="p-3 font-semibold">Cache / Batch</th>
+                  <th className="p-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-slate-200 bg-white">
                 {workloads.map((w) => (
-                  <tr key={w.id} className="hover:bg-slate-900/50">
-                    <td className="p-2.5 font-medium text-white">{w.workload_name}</td>
-                    <td className="p-2.5">
+                  <tr key={w.id} className="transition-colors hover:bg-indigo-50/40">
+                    <td className="p-3 font-semibold text-slate-900">{w.workload_name}</td>
+                    <td className="p-3">
                       {w.provider} / {w.model_id}
                     </td>
-                    <td className="p-2.5">{w.monthly_requests.toLocaleString()}</td>
-                    <td className="p-2.5">
+                    <td className="p-3">{w.monthly_requests.toLocaleString()}</td>
+                    <td className="p-3">
                       {w.avg_input_tokens} / {w.avg_output_tokens}
                     </td>
-                    <td className="p-2.5">
+                    <td className="p-3">
                       {w.task_type} · {w.quality_requirement}
                     </td>
-                    <td className="p-2.5">
+                    <td className="p-3">
                       {w.repeated_prefix_pct}% / {w.batch_eligible_pct}%
                     </td>
-                    <td className="space-x-1.5 p-2.5 text-right">
+                    <td className="space-x-1.5 p-3 text-right">
                       <button
                         type="button"
                         onClick={() => handleEdit(w)}
-                        className="rounded px-2 py-1 text-sky-400 transition-colors hover:bg-sky-500/15 hover:text-sky-300"
+                        className="rounded-md px-2 py-1 font-medium text-indigo-600 transition-colors hover:bg-indigo-50"
                       >
                         Edit
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDuplicate(w)}
-                        className="rounded px-2 py-1 text-amber-400 transition-colors hover:bg-amber-500/15 hover:text-amber-300"
+                        className="rounded-md px-2 py-1 font-medium text-amber-600 transition-colors hover:bg-amber-50"
                       >
                         Duplicate
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(w.id)}
-                        className="rounded px-2 py-1 text-rose-400 transition-colors hover:bg-rose-500/15 hover:text-rose-300"
+                        className="rounded-md px-2 py-1 font-medium text-rose-600 transition-colors hover:bg-rose-50"
                       >
                         Delete
                       </button>

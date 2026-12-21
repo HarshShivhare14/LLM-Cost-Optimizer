@@ -26,20 +26,20 @@ export function ShareReportBar({ reportId, monthlySavings }: Props) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="rounded bg-slate-800 px-2.5 py-1 text-xs text-slate-300">
-        Report ID: <code>{reportId}</code>
+      <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 shadow-sm">
+        Report ID: <code className="font-semibold text-slate-900">{reportId}</code>
       </span>
       <button
         type="button"
         onClick={handleCopy}
-        className="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+        className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
       >
         {copied ? "Copied Link!" : "Copy Report URL"}
       </button>
       <button
         type="button"
         onClick={handleShareX}
-        className="rounded-lg bg-slate-800 px-3.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
+        className="rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-slate-800"
       >
         Share on X
       </button>

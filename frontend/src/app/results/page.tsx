@@ -27,7 +27,7 @@ export default function ResultsPage() {
 
   if (!loaded) {
     return (
-      <main className="mx-auto max-w-6xl px-6 py-16 text-sm text-slate-400">
+      <main className="mx-auto max-w-6xl px-6 py-16 text-sm text-slate-500">
         Loading optimization results...
       </main>
     );
@@ -35,33 +35,40 @@ export default function ResultsPage() {
 
   if (!result) {
     return (
-      <main className="mx-auto max-w-4xl px-6 py-16 text-center">
-        <h1 className="text-2xl font-bold text-white">No optimization run yet</h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Enter your AI workloads first to calculate deterministic savings.
-        </p>
-        <Link
-          href="/optimize"
-          className="mt-6 inline-block rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500"
-        >
-          Go to Workload Input →
-        </Link>
+      <main className="animate-fade-in-up mx-auto max-w-4xl px-6 py-16 text-center">
+        <div className="rounded-2xl border border-slate-200 bg-white p-10 shadow-sm">
+          <h1 className="text-2xl font-bold text-slate-900">No optimization run yet</h1>
+          <p className="mt-2 text-sm text-slate-600">
+            Enter your AI workloads first to calculate deterministic savings.
+          </p>
+          <Link
+            href="/optimize"
+            className="mt-6 inline-block rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+          >
+            Go to Workload Input →
+          </Link>
+        </div>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto max-w-6xl space-y-10 px-6 py-10">
+    <main className="animate-fade-in-up mx-auto max-w-6xl space-y-10 px-6 py-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white">Optimization Results</h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <span className="inline-block rounded-full bg-teal-50 px-3 py-0.5 text-xs font-semibold text-teal-700">
+            Step 2 of 2 · Deterministic Savings Report
+          </span>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+            Optimization Results
+          </h1>
+          <p className="mt-1 text-sm text-slate-600">
             Deterministic 5-step cost analysis with zero double-counting.
           </p>
         </div>
         <Link
           href="/optimize"
-          className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:bg-slate-900"
+          className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-indigo-50/40 hover:text-indigo-700"
         >
           ← Edit Workloads
         </Link>

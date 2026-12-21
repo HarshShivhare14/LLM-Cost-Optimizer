@@ -73,10 +73,13 @@ export default function OptimizePage() {
     <main className="animate-fade-in-up mx-auto max-w-6xl space-y-8 px-6 py-10">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white">
+          <span className="inline-block rounded-full bg-indigo-50 px-3 py-0.5 text-xs font-semibold text-indigo-700">
+            Step 1 of 2 · Workload Configuration
+          </span>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
             Workload Intake &amp; Review
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-600">
             Describe your workloads in plain English or add them manually, then run deterministic
             optimization.
           </p>
@@ -86,7 +89,7 @@ export default function OptimizePage() {
           type="button"
           onClick={handleCalculate}
           disabled={calculating || workloads.length === 0}
-          className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-500 hover:shadow-lg hover:shadow-emerald-500/25 active:translate-y-0 disabled:translate-y-0 disabled:opacity-50"
+          className="rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/30 active:translate-y-0 disabled:translate-y-0 disabled:opacity-50"
         >
           {calculating ? "Calculating..." : `Calculate Optimization (${workloads.length}) →`}
         </button>
@@ -95,7 +98,7 @@ export default function OptimizePage() {
       {calcError && (
         <div
           role="alert"
-          className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200"
+          className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700"
         >
           {calcError}
         </div>

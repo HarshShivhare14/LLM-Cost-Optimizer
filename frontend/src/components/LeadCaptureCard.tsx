@@ -47,10 +47,13 @@ export function LeadCaptureCard({ optimization }: Props) {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const inputClass =
+    "mt-1 w-full rounded-xl border border-slate-300 bg-slate-50/70 p-2.5 text-sm text-slate-900 transition-all focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20";
+
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
-      <h2 className="text-lg font-semibold text-white">Save &amp; Share This Report</h2>
-      <p className="mt-1 text-sm text-slate-400">
+    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 className="text-lg font-bold text-slate-900">Save &amp; Share This Report</h2>
+      <p className="mt-1 text-sm text-slate-600">
         Generate a permanent public link (<code>/report/id</code>) and optionally receive the report
         by email. Your email, company name, and role are stored privately and never shown on public
         report links.
@@ -59,7 +62,7 @@ export function LeadCaptureCard({ optimization }: Props) {
       {!saved ? (
         <form onSubmit={handleSave} className="mt-5 grid gap-4 md:grid-cols-2">
           <div>
-            <label htmlFor="lead-email" className="text-xs text-slate-400">
+            <label htmlFor="lead-email" className="text-xs font-semibold text-slate-600">
               Work Email (required to email report link)
             </label>
             <input
@@ -69,11 +72,11 @@ export function LeadCaptureCard({ optimization }: Props) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="alex@company.com"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-2.5 text-sm text-white"
+              className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="lead-company" className="text-xs text-slate-400">
+            <label htmlFor="lead-company" className="text-xs font-semibold text-slate-600">
               Company Name (optional)
             </label>
             <input
@@ -82,11 +85,11 @@ export function LeadCaptureCard({ optimization }: Props) {
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="Acme AI"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-2.5 text-sm text-white"
+              className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="lead-role" className="text-xs text-slate-400">
+            <label htmlFor="lead-role" className="text-xs font-semibold text-slate-600">
               Role (optional)
             </label>
             <input
@@ -95,18 +98,18 @@ export function LeadCaptureCard({ optimization }: Props) {
               value={role}
               onChange={(e) => setRole(e.target.value)}
               placeholder="VP Engineering / ML Lead"
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-2.5 text-sm text-white"
+              className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="lead-spend" className="text-xs text-slate-400">
+            <label htmlFor="lead-spend" className="text-xs font-semibold text-slate-600">
               Monthly LLM Spend Band (optional)
             </label>
             <select
               id="lead-spend"
               value={spendBand}
               onChange={(e) => setSpendBand(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-2.5 text-sm text-white"
+              className={inputClass}
             >
               <option value="">Prefer not to say</option>
               <option value="under_1k">Under $1,000 / mo</option>
@@ -117,7 +120,7 @@ export function LeadCaptureCard({ optimization }: Props) {
           </div>
 
           {error && (
-            <div className="md:col-span-2 rounded border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-300">
+            <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-700 md:col-span-2">
               {error}
             </div>
           )}
@@ -126,40 +129,40 @@ export function LeadCaptureCard({ optimization }: Props) {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+              className="rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/20 active:translate-y-0 disabled:opacity-50"
             >
               {saving ? "Saving Report..." : "Save Report & Email Link"}
             </button>
           </div>
         </form>
       ) : (
-        <div className="mt-5 space-y-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4">
-          <p className="text-sm font-semibold text-white">
-            Report saved! Public ID: <code>{saved.report_id}</code>
+        <div className="animate-fade-in-up mt-5 space-y-3 rounded-xl border border-teal-200 bg-teal-50/70 p-4">
+          <p className="text-sm font-bold text-slate-900">
+            Report saved! Public ID: <code className="rounded bg-white px-1.5 py-0.5">{saved.report_id}</code>
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={saved.share_path}
-              className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-emerald-300 hover:bg-slate-800"
+              className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-indigo-500"
             >
               Open Public Report →
             </Link>
             <button
               type="button"
               onClick={handleCopy}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800"
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
             >
               {copied ? "Copied!" : "Copy Shareable URL"}
             </button>
           </div>
 
           {saved.email_sent ? (
-            <p className="text-xs text-emerald-300">
+            <p className="text-xs font-medium text-teal-800">
               Email confirmed sent via Resend with your report link.
             </p>
           ) : (
-            <p className="text-xs text-amber-300">
+            <p className="text-xs font-medium text-amber-800">
               Report saved, but email was not sent ({saved.email_status}):{" "}
               {saved.email_error ?? "No confirmation from email provider."}
             </p>

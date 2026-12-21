@@ -36,10 +36,11 @@ def call_llm_provider(
     if provider in ("gemini", "google"):
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent?key={api_key}"
+            f"{model}:generateContent"
         )
         response = httpx.post(
             url,
+            headers={"x-goog-api-key": api_key},
             json={
                 "contents": [
                     {

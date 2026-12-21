@@ -14,15 +14,18 @@ export default function FaqPage() {
     },
     {
       q: "How does Plain-English AI Intake protect my data and budget?",
-      a: "AI intake runs strictly server-side with a 2,000-character limit, per-IP rate limiting, a 15-second timeout, and a hard $5.00/day spend cap. If AI is disabled or fails, the UI immediately falls back to manual entry.",
+      a: "AI intake runs strictly server-side with a 2,000-character limit, per-IP rate limiting, a 25-second timeout, and a hard $5.00/day spend cap. If AI is disabled or fails, the UI immediately falls back to manual entry.",
     },
   ];
 
   return (
-    <main className="mx-auto max-w-4xl space-y-8 px-6 py-12">
+    <main className="animate-fade-in-up mx-auto max-w-4xl space-y-8 px-6 py-12">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight text-white">FAQ &amp; Privacy</h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <span className="inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+          Transparency &amp; Security
+        </span>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">FAQ &amp; Privacy</h1>
+        <p className="mt-2 text-sm text-slate-600">
           Transparency into our deterministic cost engine, AI safety controls, and report privacy.
         </p>
       </header>
@@ -31,10 +34,10 @@ export default function FaqPage() {
         {items.map((item) => (
           <section
             key={item.q}
-            className="rounded-xl border border-slate-800 bg-slate-900/70 p-6"
+            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
           >
-            <h2 className="text-base font-semibold text-white">{item.q}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.a}</p>
+            <h2 className="text-base font-bold text-slate-900">{item.q}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.a}</p>
           </section>
         ))}
       </div>

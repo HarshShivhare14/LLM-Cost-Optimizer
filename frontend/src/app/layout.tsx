@@ -15,13 +15,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30">
+      <body className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/50 text-slate-900 antialiased selection:bg-indigo-500/20 selection:text-indigo-900">
         <Navbar />
         {children}
-        <footer className="mt-20 border-t border-slate-900 py-8 text-center text-xs text-slate-500">
-          <div className="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>LLM Cost Optimizer — Deterministic FinOps Engine</span>
-            <span>Verified pricing across OpenAI, Anthropic, Google, Mistral, DeepSeek &amp; Groq</span>
+        <footer className="mt-20 border-t border-slate-200/80 bg-white/70 py-8 text-center text-xs text-slate-500">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 sm:flex-row">
+            <span className="font-medium text-slate-700">
+              LLM Cost Optimizer — Deterministic FinOps Engine
+            </span>
+            <span>
+              Verified pricing across OpenAI, Anthropic, Google, Mistral, DeepSeek &amp; Groq
+            </span>
           </div>
         </footer>
       </body>

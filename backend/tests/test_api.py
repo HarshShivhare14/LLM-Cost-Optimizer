@@ -168,7 +168,9 @@ def test_calculate_and_recommendations_endpoints() -> None:
 
 
 def test_ai_intake_endpoint_works_without_api_key(monkeypatch) -> None:
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    from ai.src.providers.safety_guard import AISafetyGuard
+
+    monkeypatch.setattr(AISafetyGuard, "get_server_api_key", staticmethod(lambda _provider: None))
     status_res = client.get("/api/intake/status")
     assert status_res.status_code == 200
     assert status_res.json()["has_server_key"] is False
