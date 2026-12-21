@@ -39,6 +39,11 @@ def create_app() -> FastAPI:
 
     register_exception_handlers(app)
     app.include_router(api_router)
+
+    @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+    def root() -> dict[str, str]:
+        return {"status": "ok", "service": settings.app_name, "docs": "/docs"}
+
     return app
 
 
